@@ -52,3 +52,39 @@ print(df_clean.shape)
 
 print("\n=== Missing Values After Cleaning ===")
 print(df_clean.isna().sum())
+
+# --- Pandas Selection, Filtering, Feature Engineering, Sorting, and Grouping ---
+
+# Select rows and columns by label using loc (end label 4 is inclusive -> 5 rows)
+print("\n=== Selection with loc (labels 0 to 4) ===")
+print(df_clean.loc[0:4, ["Suburb", "Rooms", "Type", "Price"]])
+
+# Select rows and columns by integer position using iloc (end position 5 is exclusive -> 5 rows)
+print("\n=== Selection with iloc (first 5 rows, first 5 columns) ===")
+print(df_clean.iloc[0:5, 0:5])
+
+# Filter rows using a condition on two columns: 3+ rooms and under 1,000,000 AUD
+affordable_family = df_clean[(df_clean["Rooms"] >= 3) & (df_clean["Price"] < 1_000_000)]
+print(f"\n=== Properties with 3+ Rooms under 1,000,000 AUD: {len(affordable_family)} rows ===")
+print(affordable_family[["Suburb", "Rooms", "Type", "Price"]].head())
+
+# Create a new column: price per room (avoids division by zero where Landsize == 0)
+df_clean["Price_per_Room"] = (df_clean["Price"] / df_clean["Rooms"]).round(2)
+print("\n=== New Column Check (Price_per_Room) ===")
+print(df_clean[["Suburb", "Rooms", "Price", "Price_per_Room"]].head())
+print("Infinite values in Price_per_Room:", df_clean["Price_per_Room"].isin([float("inf"), float("-inf")]).sum())
+
+# Sort by Price descending and show the top 5 most expensive properties
+top_5_expensive = df_clean.sort_values(by="Price", ascending=False).head(5)
+print("\n=== Top 5 Most Expensive Properties ===")
+print(top_5_expensive[["Suburb", "Address", "Rooms", "Type", "Price", "Price_per_Room"]])
+
+# Group by Regionname and compute count, mean, and median of Price
+region_summary = (
+    df_clean.groupby("Regionname")["Price"]
+    .agg(["count", "mean", "median"])
+    .round(2)
+    .sort_values(by="mean", ascending=False)
+)
+print("\n=== Price Statistics by Region ===")
+print(region_summary)
