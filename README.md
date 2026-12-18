@@ -16,7 +16,7 @@ Exploratory data analysis of Melbourne property sales using **Pandas** and **Num
 ## Project Structure
 
 ```text
-dataset-analysis/
+melbourne-housing-analysis/
 ├── data/
 │   └── melb_data.csv    # Raw dataset (unchanged)
 ├── analysis.py          # Inspection, cleaning, Pandas analysis, and NumPy analysis
@@ -29,7 +29,7 @@ dataset-analysis/
 Verified on Linux Mint with **Python 3.12**, **pandas 3.1.2**, and **numpy 2.5.5**.
 
 ```bash
-git clone [https://github.com/ghassan202306047/melbourne-housing-analysis.git](https://github.com/ghassan202306047/melbourne-housing-analysis.git)
+git clone https://github.com/ghassan202306047/melbourne-housing-analysis.git
 cd melbourne-housing-analysis
 python3 -m venv .venv
 source .venv/bin/activate
