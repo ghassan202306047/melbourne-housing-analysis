@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 # Load the Melbourne housing dataset
@@ -88,3 +89,59 @@ region_summary = (
 )
 print("\n=== Price Statistics by Region ===")
 print(region_summary)
+
+# --- NumPy Analysis ---
+
+# Convert cleaned Price and Price_per_Room columns to NumPy arrays
+prices = df_clean["Price"].to_numpy()
+ppr = df_clean["Price_per_Room"].to_numpy()
+
+print("\n=== NumPy Array Check ===")
+print(f"Shape: {prices.shape}, Dtype: {prices.dtype}, NaN count: {np.isnan(prices).sum()}")
+
+# Core NumPy descriptive statistics
+price_mean = np.mean(prices)
+price_median = np.median(prices)
+price_std = np.std(prices)
+price_min = np.min(prices)
+price_max = np.max(prices)
+p25, p75, p90 = np.percentile(prices, [25, 75, 90])
+
+print("\n=== NumPy Price Statistics (AUD) ===")
+print(f"Mean:   {price_mean:,.2f}")
+print(f"Median: {price_median:,.2f}")
+print(f"Std:    {price_std:,.2f}")
+print(f"Min:    {price_min:,.2f}")
+print(f"Max:    {price_max:,.2f}")
+print(f"P25 / P75 / P90: {p25:,.2f} / {p75:,.2f} / {p90:,.2f}")
+
+# Locate cheapest and most expensive properties using argmin / argmax
+# Works directly with iloc because df_clean index was reset during cleaning
+min_idx = np.argmin(prices)
+max_idx = np.argmax(prices)
+print("\n=== Extreme Properties (argmin / argmax) ===")
+print("Cheapest:", df_clean.iloc[min_idx][["Suburb", "Address", "Rooms", "Type", "Landsize", "Price", "Price_per_Room"]].to_dict())
+print("Most Expensive:", df_clean.iloc[max_idx][["Suburb", "Address", "Rooms", "Type", "Landsize", "Price", "Price_per_Room"]].to_dict())
+
+# Thresholding with np.where using 1,000,000 AUD cutoff (matches Pandas filter)
+price_tier = np.where(prices >= 1_000_000, "High (>= 1M)", "Standard (< 1M)")
+tiers, tier_counts = np.unique(price_tier, return_counts=True)
+print("\n=== Price Tier Classification (np.where, 1M AUD Threshold) ===")
+for tier, count in zip(tiers, tier_counts):
+    print(f"{tier}: {count} ({count / len(prices) * 100:.2f}%)")
+
+# Boolean masking for the top 10% luxury segment
+luxury_mask = prices >= p90
+luxury_prices = prices[luxury_mask]
+luxury_ppr = ppr[luxury_mask]
+print(f"\n=== Top 10% Luxury Properties (>= {p90:,.2f} AUD) ===")
+print(f"Count: {luxury_prices.size}, Mean Price: {np.mean(luxury_prices):,.2f}, Mean Price/Room: {np.mean(luxury_ppr):,.2f}")
+
+# Min-Max normalization [0, 1] and Z-score standardization
+price_minmax = (prices - price_min) / (price_max - price_min)
+price_zscore = (prices - price_mean) / price_std
+
+print("\n=== Normalization Check ===")
+print(f"Min-Max -> min: {np.min(price_minmax):.4f}, max: {np.max(price_minmax):.4f}, mean: {np.mean(price_minmax):.4f}")
+print(f"Z-score -> mean: {np.mean(price_zscore):.6f}, std: {np.std(price_zscore):.4f}, max Z: {np.max(price_zscore):.2f}")
+print(f"Price outliers (|Z| > 3): {np.sum(np.abs(price_zscore) > 3)} properties")
