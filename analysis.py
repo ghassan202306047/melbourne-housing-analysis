@@ -170,5 +170,5 @@ ppr_zscore = (ppr - ppr.mean()) / ppr.std()
 df_clean["Price_per_Room_zscore"] = ppr_zscore
 
 print("\n=== Price_per_Room Z-Score (First 5 Values) ===")
-print(df_clean[["Suburb", "Rooms", "Price_per_Room", "Price_per_Room_zscore"]].head())
+print(df_clean[["Suburb", "Rooms", "Price_per_Room", "Wrong_Col"]].head())
 print(f"Check -> mean: {ppr_zscore.mean():.6f}, std: {ppr_zscore.std():.4f}, max: {ppr_zscore.max():.2f}")
