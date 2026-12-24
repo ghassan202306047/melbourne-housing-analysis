@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
@@ -145,3 +146,29 @@ print("\n=== Normalization Check ===")
 print(f"Min-Max -> min: {np.min(price_minmax):.4f}, max: {np.max(price_minmax):.4f}, mean: {np.mean(price_minmax):.4f}")
 print(f"Z-score -> mean: {np.mean(price_zscore):.6f}, std: {np.std(price_zscore):.4f}, max Z: {np.max(price_zscore):.2f}")
 print(f"Price outliers (|Z| > 3): {np.sum(np.abs(price_zscore) > 3)} properties")
+
+# --- Grouped Summary Export (add-summary branch) ---
+# Group by Regionname and property Type (h = house, t = townhouse, u = unit)
+summary_table = (
+    df_clean.groupby(["Regionname", "Type"])["Price"]
+    .agg(["count", "mean", "median", "max"])
+    .round(2)
+    .sort_values(by="mean", ascending=False)
+)
+
+# Ensure results/ exists before writing the CSV output
+Path("results").mkdir(exist_ok=True)
+summary_path = Path("results") / "summary.csv"
+summary_table.to_csv(summary_path)
+
+print(f"\n=== Saved Grouped Summary to {summary_path} ===")
+print(summary_table.head(10))
+
+# --- NumPy Z-Score Column (add-summary branch) ---
+# Reuse the NumPy array ppr (Price_per_Room) to add its z-score as a DataFrame column
+ppr_zscore = (ppr - ppr.mean()) / ppr.std()
+df_clean["Price_per_Room_zscore"] = ppr_zscore
+
+print("\n=== Price_per_Room Z-Score (First 5 Values) ===")
+print(df_clean[["Suburb", "Rooms", "Price_per_Room", "Price_per_Room_zscore"]].head())
+print(f"Check -> mean: {ppr_zscore.mean():.6f}, std: {ppr_zscore.std():.4f}, max: {ppr_zscore.max():.2f}")
