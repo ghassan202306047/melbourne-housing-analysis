@@ -24,7 +24,7 @@ melbourne-housing-analysis/
 └── README.md
 ```
 
-## How to Run
+## How to run
 
 Verified on Linux Mint with **Python 3.12**, **pandas 3.1.2**, and **numpy 2.5.5**.
 
@@ -35,6 +35,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install pandas numpy
 python analysis.py
+ls -lh results/summary.csv
 ```
 
 *(On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`.)*
@@ -98,7 +99,9 @@ Cleaning is applied to a copy (`df_clean`) so `data/melb_data.csv` remains unmod
   - Z-score: `mean = 0.000000`, `std = 1.0000`, `max Z = 12.41`
   - Outliers (`|Z| > 3`, above ~`2,984,583` AUD): **260 properties (1.73%)**, all in the upper tail
 
-## Limitations & Data Quality Notes
+## Limitations
+
+This analysis is limited by missing structural fields (`BuildingArea`, `YearBuilt`), unadjusted sale dates, small rural regional samples, and an extreme `9,000,000` AUD Mulgrave listing that skews mean-based metrics and scaling.
 
 - **Extreme Upper Outlier:** `35 Bevis St`, Mulgrave (`9,000,000` AUD for 3 rooms on `744.0` sqm, `Z = +12.41`, ~`12,097` AUD/sqm) heavily compresses Min-Max scaling and inflates mean-based metrics. It may represent a development site or a data-entry error; it was retained and flagged rather than silently deleted.
 - **Small Regional Samples:** `Eastern`, `Northern`, and `Western Victoria` combined contain only **159 properties (1.06%)**, so direct comparisons with metropolitan regions (e.g., `Southern Metropolitan` averaging `3.43×` higher than `Western Victoria`) should be interpreted cautiously.
