@@ -116,3 +116,7 @@ Cleaning is applied to a copy (`df_clean`) so `data/melb_data.csv` remains unmod
 5. Branch `numpy-analysis`: add NumPy statistics, `argmin`/`argmax`, `np.where`, boolean masking, and normalization
 6. Merge `numpy-analysis` into `main` using `--no-ff`
 7. Add `README.md` documenting dataset, cleaning decisions, findings, and limitations
+
+## Results
+
+The grouped summary exported to `results/summary.csv` aggregates Melbourne property prices by `Regionname` and `Type` (`count`, `mean`, `median`, and `max`), showing that houses (`h`) in `Southern Metropolitan` have the highest average (`1,802,641.50` AUD) and median (`1,640,500.00` AUD), while `South-Eastern Metropolitan` houses hold the single highest price (`9,000,000.00` AUD). Using NumPy, a standardized `Price_per_Room_zscore` column (`mean ≈ 0`, `std = 1.0000`) was added to measure how far each property's price per room deviates from the dataset average, with the first Abbotsford listing sitting at `+2.07`. The column reaches a maximum z-score of `+14.68`—even more extreme than overall `Price` (`+12.41`)—highlighting how strongly the 3-room, `9,000,000` AUD Mulgrave listing skews price-per-room values.
