@@ -1,0 +1,21 @@
+Regionname,Type,count,mean,median,max
+Southern Metropolitan,h,2938,1802641.5,1640500.0,8000000.0
+Southern Metropolitan,t,479,1216102.09,1150000.0,3475000.0
+Eastern Metropolitan,h,1313,1198445.69,1120000.0,4000000.0
+Northern Metropolitan,h,2978,1020572.34,915000.0,4525000.0
+South-Eastern Metropolitan,h,456,948409.74,875000.0,9000000.0
+Western Metropolitan,h,2467,941897.55,853000.0,3900000.0
+Eastern Metropolitan,t,137,872808.39,850000.0,1900000.0
+South-Eastern Metropolitan,t,37,862817.57,825000.0,1830000.0
+Northern Metropolitan,t,369,762203.25,705000.0,2250000.0
+Western Metropolitan,t,260,725143.46,720000.0,1625000.0
+Eastern Victoria,h,61,724212.82,710000.0,1085000.0
+Southern Metropolitan,u,1774,668354.93,612250.0,3625000.0
+Eastern Metropolitan,u,219,665521.46,640000.0,1500000.0
+Northern Victoria,h,54,600407.41,547500.0,1355000.0
+Eastern Victoria,t,1,595000.0,595000.0,595000.0
+South-Eastern Metropolitan,u,67,559615.67,590000.0,917000.0
+Northern Metropolitan,u,934,542484.56,498000.0,2250000.0
+Western Metropolitan,u,477,491564.24,465000.0,1685000.0
+Eastern Victoria,u,3,461333.33,447000.0,537000.0
+Western Victoria,h,40,396831.25,393750.0,710000.0
